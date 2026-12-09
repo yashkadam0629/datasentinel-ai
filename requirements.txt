@@ -1,0 +1,39 @@
+# Versions below marked [tested] were installed and the test suite run against them (Python 3.13).
+# The project targets Python 3.11+. Packages marked [untested] have not been exercised yet.
+
+# Web / API (API routers arrive in Phase 6)
+fastapi==0.166.0            # [tested: import only]
+uvicorn[standard]==0.54.0   # [untested]
+pydantic==2.14.4            # [tested]
+pydantic-settings==2.16.4   # [tested]
+python-multipart==0.0.32    # [untested until upload endpoint exists]
+PyJWT==2.15.0              # [tested] JWT auth
+bcrypt==5.1.0               # [tested] password hashing
+
+# Database
+SQLAlchemy==2.1.10          # [tested]
+
+# Data
+pandas==3.0.5               # [tested]
+numpy==2.5.3                # [tested]
+
+# Agents / workflow
+langgraph==1.3.0                    # [tested]
+langgraph-checkpoint-sqlite==3.1.3  # [tested: installed; workflow tests use the in-memory saver]
+langchain-core==1.9.2               # [tested: installed]
+
+# RAG
+chromadb==1.5.9             # [tested]
+pypdf==6.17.0               # [installed; PDF path not yet tested]
+
+# Optional LLM / semantic-embedding packages live in requirements-llm.txt
+
+# Airflow client / HTTP
+httpx==0.29.0               # [tested]
+
+# Testing
+pytest==9.1.1               # [tested]
+
+reportlab==5.0.1            # [tested] PDF incident reports
+great-expectations==1.25.0  # [tested] optional quality engine (QUALITY_ENGINE=great_expectations)
+# Apache Airflow itself is NOT a dependency of this app; run it separately (see Phase 10 docs).

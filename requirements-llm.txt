@@ -1,0 +1,6 @@
+# Optional extras: real LLM providers and semantic embeddings. Install with:
+#   pip install -r requirements.txt -r requirements-llm.txt
+# [untested] in this project's CI: they need API keys / a model download. Pin after you test them.
+google-genai
+openai
+sentence-transformers

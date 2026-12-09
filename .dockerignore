@@ -1,0 +1,11 @@
+.git
+.env
+*.db
+chroma_store
+data/*.db
+pipelines/workspace
+__pycache__
+*.pyc
+.pytest_cache
+tests
+*.zip

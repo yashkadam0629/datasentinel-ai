@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+*.db
+chroma_store/
+reports/*
+!reports/.gitkeep
+backups/
+.pytest_cache/
+checkpoints.db*
+data/runs/
+pipelines/workspace/
+documents/uploads/

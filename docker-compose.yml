@@ -1,0 +1,53 @@
+# docker compose up --build                       -> app on http://localhost:8000
+# docker compose --profile sandbox build sandbox  -> builds the fix-sandbox image (see README)
+# docker compose --profile airflow up             -> also starts Airflow (standalone, demo credentials)
+services:
+  app:
+    build:
+      context: .
+      args:
+        INSTALL_LLM: ${INSTALL_LLM:-false}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Overrides so a missing .env still gives a working offline stack.
+      APP_ENV: ${APP_ENV:-production}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env or the shell (any long random string)}
+      AIRFLOW_BASE_URL: http://airflow:8080
+    ports:
+      - "8000:8000"
+    volumes:
+      - app_state:/app/var
+    restart: unless-stopped
+
+  # Builds the image the app uses to execute proposed Python fixes. It exits immediately: it exists so
+  # `docker compose build sandbox` produces datasentinel-sandbox:latest.
+  sandbox:
+    profiles: ["sandbox"]
+    image: datasentinel-sandbox:latest
+    build:
+      context: .
+      dockerfile: docker/sandbox.Dockerfile
+    command: ["python", "--version"]
+
+  airflow:
+    profiles: ["airflow"]
+    image: apache/airflow:2.10.5-python3.12
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth
+      _PIP_ADDITIONAL_REQUIREMENTS: pandas==3.0.5 numpy==2.5.3
+      PYTHONPATH: /opt/datasentinel
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - .:/opt/datasentinel:ro
+      - airflow_state:/opt/airflow
+
+volumes:
+  app_state:
+  airflow_state:
